@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": ["SVW4T57835.com.barakahguess.app"],
+        "appID": "SVW4T57835.com.barakahguess.app",
+        "paths": ["/c/*", "/c/"],
+        "components": [
+          { "/": "/c/*", "comment": "Shoo Hay family challenge links" },
+          { "/": "/c/", "comment": "Shoo Hay challenge link with the payload in the fragment" }
+        ]
+      }
+    ]
+  }
+}
