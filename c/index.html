@@ -32,8 +32,9 @@ p { color:var(--muted); margin:8px 0; line-height:1.5; }
   <h1 id="title">A family challenged you</h1>
   <div class="score" id="score" hidden></div>
   <p id="line">Can your family beat their score? Play the same cards in Shoo Hay.</p>
-  <a class="btn primary" id="open" href="shoohay://">Open the challenge in Shoo Hay</a>
-  <a class="btn secondary" href="https://apps.apple.com/app/id6839466575?ct=challenge-web">Get Shoo Hay on the App Store</a>
+  <a class="btn primary" id="store" href="https://apps.apple.com/app/id6839466575?ct=challenge-web">Get Shoo Hay on the App Store</a>
+  <a class="btn secondary" id="open" href="shoohay://">Have Shoo Hay? Open the challenge</a>
+  <p id="noapp" hidden>Shoo Hay isn't on this phone yet. Get it from the App Store above, then open this link again.</p>
   <p class="fine">The challenge stays in this link. Nothing from it is stored or sent by this page.</p>
 </main>
 <script>
@@ -47,6 +48,13 @@ p { color:var(--muted); margin:8px 0; line-height:1.5; }
   var token = (location.hash || '').slice(1);
   if (!/^[A-Za-z0-9_-]{8,3999}$/.test(token)) return;
   document.getElementById('open').href = 'shoohay://c/' + token;
+  // No universal links yet: the shoohay:// link only works with the app installed. If the page is still showing after
+  // the tap, the app didn't open, so say what to do (Safari may also show its own "address is invalid" alert).
+  document.getElementById('open').addEventListener('click', function () {
+    setTimeout(function () { if (!document.hidden) document.getElementById('noapp').hidden = false; }, 1500);
+  });
+  var banner = document.querySelector('meta[name="apple-itunes-app"]');
+  if (banner) banner.setAttribute('content', 'app-id=6839466575, app-argument=shoohay://c/' + token);
   var p = decode(token);
   if (!p || typeof p.res !== 'string' || !/^[CPTU]*$/.test(p.res)) return;
   var score = (p.res.match(/C/g) || []).length;
