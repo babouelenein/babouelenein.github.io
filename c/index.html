@@ -51,8 +51,9 @@ p { color:var(--muted); margin:8px 0; line-height:1.5; }
   if (token.indexOf('p=') === 0) token = token.slice(2);
   if (!/^[A-Za-z0-9_-]{8,3999}$/.test(token)) return;
   document.getElementById('open').href = 'shoohay://c/' + token;
-  // With Shoo Hay 27.1 or later installed, a universal link opens the challenge in the app before this page loads
-  // (/.well-known/apple-app-site-association covers /c/*). This shoohay:// button is the fallback for older versions;
+  // Universal links: /c/* opens the app directly, EXCEPT #p= links (27.2 and later), which the app-site-association file
+  // sends to this page first so every app version can open them (bridge until 27.1 is under 5% of users, not before
+  // 10 Mar 2027). This shoohay:// button hands the challenge to any version;
   // if the page is still showing after the tap, the app didn't open, so say what to do (Safari may also show an alert).
   document.getElementById('open').addEventListener('click', function () {
     setTimeout(function () { if (!document.hidden) document.getElementById('noapp').hidden = false; }, 1500);
