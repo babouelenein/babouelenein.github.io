@@ -7,6 +7,7 @@
         "appID": "SVW4T57835.com.barakahguess.app",
         "paths": ["/c/*", "/c/"],
         "components": [
+          { "/": "/c/*", "#": "p=*", "exclude": true, "comment": "Challenge links with #p= open the challenge page first" },
           { "/": "/c/*", "comment": "Shoo Hay family challenge links" },
           { "/": "/c/", "comment": "Shoo Hay challenge link with the payload in the fragment" }
         ]
