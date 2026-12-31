@@ -46,7 +46,9 @@ p { color:var(--muted); margin:8px 0; line-height:1.5; }
     for (var i = 0; i < s.length; i++) { var v = B64.indexOf(s[i]); if (v < 0) return null; buf = (buf << 6) | v; bits += 6; if (bits >= 8) { bits -= 8; bytes.push((buf >> bits) & 255); } }
     try { return JSON.parse(new TextDecoder().decode(new Uint8Array(bytes))); } catch (e) { return null; }
   }
+  // Shoo Hay 27.2 (51) sends /c/#p=<payload> (Messages cut a bare /c/#<payload> at "/c/"); older apps send /c/#<payload>.
   var token = (location.hash || '').slice(1);
+  if (token.indexOf('p=') === 0) token = token.slice(2);
   if (!/^[A-Za-z0-9_-]{8,3999}$/.test(token)) return;
   document.getElementById('open').href = 'shoohay://c/' + token;
   // With Shoo Hay 27.1 or later installed, a universal link opens the challenge in the app before this page loads
