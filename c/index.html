@@ -23,6 +23,7 @@ p { color:var(--muted); margin:8px 0; line-height:1.5; }
 .btn { display:block; margin:14px 0; padding:16px; border-radius:16px; font-weight:700; font-size:18px; text-decoration:none; }
 .primary { background:var(--gold); color:#1A1030; }
 .secondary { border:2px solid var(--gold); color:var(--gold); }
+.note { border:2px solid var(--gold); border-radius:16px; padding:14px 16px; margin:14px 0; color:var(--cream); font-weight:700; }
 .fine { font-size:12px; margin-top:24px; }
 </style>
 </head>
@@ -33,7 +34,8 @@ p { color:var(--muted); margin:8px 0; line-height:1.5; }
   <div class="score" id="score" hidden></div>
   <p id="line">Can your family beat their score? Play the same cards in Shoo Hay.</p>
   <p id="line-ar" lang="ar" dir="rtl">تحدّتكم عائلة: هل تتغلّب عائلتك على نتيجتها؟ العبوا البطاقات نفسها في «شو هاي».</p>
-  <a class="btn primary" id="store" href="https://apps.apple.com/app/apple-store/id6839466575?pt=652826&ct=challenge-web&mt=8">Get Shoo Hay on the App Store</a>
+  <a class="btn primary" id="store" href="https://apps.apple.com/app/apple-store/id6839466575?pt=652826&ct=challenge-web&mt=8" target="_blank" rel="noopener">Get Shoo Hay on the App Store</a>
+  <p class="note" id="comeback" role="status" hidden>After installing, come back to this page and tap Open the challenge.</p>
   <a class="btn secondary" id="open" href="shoohay://">Have Shoo Hay? Open the challenge</a>
   <p id="noapp" hidden>Shoo Hay isn't on this phone yet. Get it from the App Store above, then open this link again.</p>
   <p class="fine">The challenge stays in this link. Nothing from it is stored or sent by this page.</p>
@@ -58,6 +60,19 @@ p { color:var(--muted); margin:8px 0; line-height:1.5; }
   document.getElementById('open').addEventListener('click', function () {
     setTimeout(function () { if (!document.hidden) document.getElementById('noapp').hidden = false; }, 1500);
   });
+  // 2 Jan 2027: the App Store can't pass the challenge to a new install, so after the store button is tapped a note says to
+  // come back here, and on return the Open button becomes the gold one. The app is never probed on its own: on a phone
+  // without it, Safari answers a shoohay:// attempt with an error alert. Only "the store was tapped" is kept, for this tab.
+  var store = document.getElementById('store'), open = document.getElementById('open'), KEY = 'shoohay-store-tapped';
+  function tapped() { try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+  function note() { document.getElementById('comeback').hidden = false; }
+  function promote() { note(); open.className = 'btn primary'; store.className = 'btn secondary'; }
+  store.addEventListener('click', function () {
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    note();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) promote(); });
+  });
+  if (tapped()) promote();
   var banner = document.querySelector('meta[name="apple-itunes-app"]');
   if (banner) banner.setAttribute('content', 'app-id=6839466575, app-argument=shoohay://c/' + token);
   var p = decode(token);
