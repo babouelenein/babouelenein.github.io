@@ -24,6 +24,7 @@ p { color:var(--muted); margin:8px 0; line-height:1.5; }
 .primary { background:var(--gold); color:#1A1030; }
 .secondary { border:2px solid var(--gold); color:var(--gold); }
 .note { border:2px solid var(--gold); border-radius:16px; padding:14px 16px; margin:14px 0; color:var(--cream); font-weight:700; }
+.note-ar { margin-top:8px; }
 .fine { font-size:12px; margin-top:24px; }
 </style>
 </head>
@@ -35,7 +36,10 @@ p { color:var(--muted); margin:8px 0; line-height:1.5; }
   <p id="line">Can your family beat their score? Play the same cards in Shoo Hay.</p>
   <p id="line-ar" lang="ar" dir="rtl">تحدّتكم عائلة: هل تتغلّب عائلتك على نتيجتها؟ العبوا البطاقات نفسها في «شو هاي».</p>
   <a class="btn primary" id="store" href="https://apps.apple.com/app/apple-store/id6839466575?pt=652826&ct=challenge-web&mt=8" target="_blank" rel="noopener">Get Shoo Hay on the App Store</a>
-  <p class="note" id="comeback" role="status" hidden>After installing, come back to this page and tap Open the challenge.</p>
+  <div class="note" id="comeback" role="status" hidden>
+    After installing, come back to this page and tap Open the challenge.
+    <div class="note-ar" lang="ar" dir="rtl">بعد تثبيت التطبيق، عودوا إلى هذه الصفحة واضغطوا زرّ <bdi lang="en">Open the challenge</bdi></div>
+  </div>
   <a class="btn secondary" id="open" href="shoohay://">Have Shoo Hay? Open the challenge</a>
   <p id="noapp" hidden>Shoo Hay isn't on this phone yet. Get it from the App Store above, then open this link again.</p>
   <p class="fine">The challenge stays in this link. Nothing from it is stored or sent by this page.</p>
